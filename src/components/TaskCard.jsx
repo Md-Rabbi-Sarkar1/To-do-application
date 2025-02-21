@@ -10,7 +10,7 @@ const TaskCard = ({ task, index }) => {
 
   const handleUpdate = async () => {
     try {
-      await axios.put(`http://localhost:5000/api/tasks/${task._id}`, {
+      await axios.put(`https://task-manager-server-lmz2.onrender.com/api/tasks/${task._id}`, {
         title,
         description,
         category: task.category,
@@ -24,7 +24,7 @@ const TaskCard = ({ task, index }) => {
 
   const handleDelete = async () => {
     try {
-      await axios.delete(`http://localhost:5000/api/tasks/${task._id}`, {
+      await axios.delete(`https://task-manager-server-lmz2.onrender.com/api/tasks/${task._id}`, {
         data: { userId: task.userId },
       });
     } catch (error) {

@@ -17,7 +17,7 @@ const TaskForm = ({ userId, onAdd }) => {
     };
 
     try {
-      const response = await axios.post('http://localhost:5000/api/tasks', newTask);
+      const response = await axios.post('https://task-manager-server-lmz2.onrender.com/api/tasks', newTask);
       onAdd(userId); 
       setTitle('');
       setDescription('');

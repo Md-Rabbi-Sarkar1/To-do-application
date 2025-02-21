@@ -25,7 +25,7 @@ function App() {
 
   const fetchTasks = async (userId) => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/tasks?userId=${userId}`);
+      const response = await axios.get(`https://task-manager-server-lmz2.onrender.com/api/tasks? =${userId}`);
       const categorized = response.data.reduce((acc, task) => {
         acc[task.category] = [...(acc[task.category] || []), task];
         return acc;
@@ -41,7 +41,7 @@ function App() {
   
     const fetchTasks = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/tasks?userId=${user.uid}`);
+        const response = await axios.get(`https://task-manager-server-lmz2.onrender.com/api/tasks?userId=${user.uid}`);
         const categorized = response.data.reduce((acc, task) => {
           acc[task.category] = [...(acc[task.category] || []), task];
           return acc;
@@ -111,7 +111,7 @@ function App() {
   
     try {
       
-      await axios.put(`http://localhost:5000/api/tasks/${draggableId}`, {
+      await axios.put(`https://task-manager-server-lmz2.onrender.com/api/tasks/${draggableId}`, {
         category: destination.droppableId, 
         order: destination.index, 
         userId: user.uid,
